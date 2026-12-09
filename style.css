@@ -1,0 +1,38 @@
+.aw-cmdb-graph{ position:relative; width:100%; max-width:1232px; margin:0 auto; }
+.aw-cmdb-graph .g3{ position:absolute; left:0; top:0; width:1232px; height:1332px; transform-origin:0 0; }
+.aw-cmdb-graph .g3 img{ max-width:none; }
+.aw-cmdb-graph .g3 > .gbase{ position:absolute; inset:0; width:1232px; height:1332px; display:block; }
+.aw-cmdb-graph .g3 .gn{ position:absolute; display:block; transform-origin:center; }
+.aw-cmdb-graph .g3 svg{ position:absolute; inset:0; width:1232px; height:1332px; overflow:visible; pointer-events:none; }
+.aw-cmdb-graph .g3.anim .gn{ opacity:0; transform:scale(.86); transition:opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.aw-cmdb-graph .g3.anim .gn.on{ opacity:1; transform:none; }
+.aw-cmdb-graph .g3 .gc{ position:absolute; display:block; }
+.aw-cmdb-graph .g3.anim .gc{ opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.aw-cmdb-graph .g3.anim .gc.on{ opacity:1; transform:none; }
+.aw-cmdb-graph .g3.anim .gd{ opacity:0; transition:opacity .2s ease; }
+.aw-cmdb-graph .g3.anim .gd.on{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .aw-cmdb-graph .g3 .gn,.aw-cmdb-graph .g3 .gd{ transition:none !important; } }
+
+/* ---- mobile (<=767px): stacked cards ---- */
+.aw-cmdb-graph.is-m{ max-width:390px; display:flex; flex-direction:column; gap:16px; font-family:inherit; }
+.aw-cmdb-graph.is-m .hub{ background:#2E2B27; color:#fff; border-radius:8px; padding:28px 24px; }
+.aw-cmdb-graph.is-m .hub .brand{ display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; font-size:18px; line-height:1; letter-spacing:-.2px; }
+.aw-cmdb-graph.is-m .hub .brand img{ width:22px; height:22px; }
+.aw-cmdb-graph.is-m .gtile{ border:1px solid #E5E5E5; border-radius:8px; background:#fff; overflow:hidden; }
+.aw-cmdb-graph.is-m .gwin{ position:relative; overflow:hidden; padding-top:4px; }
+.aw-cmdb-graph.is-m .gwin.scroll{ overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.aw-cmdb-graph.is-m .gwin.scroll::-webkit-scrollbar{ display:none; }
+.aw-cmdb-graph.is-m .gsize{ position:relative; overflow:hidden; }
+.aw-cmdb-graph.is-m img{ max-width:none; }
+.aw-cmdb-graph .g3m{ position:absolute; left:0; top:0; width:1232px; height:1332px; transform-origin:0 0; }
+.aw-cmdb-graph .g3m .gn{ position:absolute; display:block; transform-origin:center; }
+.aw-cmdb-graph .g3m svg{ position:absolute; inset:0; width:1232px; height:1332px; overflow:visible; pointer-events:none; }
+.aw-cmdb-graph .g3m.anim .gn{ opacity:0; transform:scale(.86); transition:opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.aw-cmdb-graph .g3m.anim .gn.on{ opacity:1; transform:none; }
+.aw-cmdb-graph .g3m.anim .gd{ opacity:0; transition:opacity .2s ease; }
+.aw-cmdb-graph .g3m.anim .gd.on{ opacity:1; }
+.aw-cmdb-graph.is-m .gcopy{ padding:16px 20px 20px; }
+.aw-cmdb-graph.is-m .gcopy h3{ margin:0 0 6px; font-weight:500; font-size:19px; line-height:1.25; letter-spacing:-.3px; color:#18181B; }
+.aw-cmdb-graph.is-m .gcopy p{ margin:0; font-weight:400; font-size:14px; line-height:1.5; color:#52525B; }
+@media (prefers-reduced-motion: reduce){ .aw-cmdb-graph .g3m .gn,.aw-cmdb-graph .g3m .gd{ transition:none !important; } }
+.aw-cmdb-graph.is-m .swipe{ margin:6px 20px 0; font-weight:500; font-size:12px; line-height:1.4; color:#8C8A94; }
