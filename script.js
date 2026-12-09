@@ -103,3 +103,143 @@ function GraphAnim(root, stages, copyAt, obs){
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ===== CMDB architecture panel (#cmdb-architecture) ===== */
+(function () {
+  var script = document.currentScript;
+  var base = script && script.src ? script.src.replace(/[^\/]*$/, '') : '';
+  var MOBILE_MQ = '(max-width: 767px)';
+  var DESK_HTML = "<div class=\"stage anim\"><div class=\"win\">\n      <div class=\"wbar\"><img src=\"img/arch-d19.png\" alt=\"\"><span>CONFIGURATION ITEM PATH</span><span class=\"sp\"></span><span>L1 \u2192 L5</span></div>\n      <div class=\"steps\" id=\"steps\">\n        <div class=\"track\" aria-hidden=\"true\"><div class=\"base\"></div><div class=\"prog\"></div></div>\n        <div class=\"col\" style=\"--c55:rgba(50,94,224,.55)\"><div class=\"sp-row\"><span class=\"ring pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#325EE0\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg></span><span class=\"pill pop\"><small>L1</small><b>Discover</b></span></div><div class=\"gap14\"></div><div class=\"row\">Agent-based discovery for hardware and software</div><div class=\"row\">Agentless discovery for network devices like printers and routers</div><div class=\"row\">Sync from MDM, identity and cloud integrations</div><div class=\"push\"></div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Discovering</span><span class=\"done\">Found</span></span></div></div>\n<div class=\"col\" style=\"--c55:rgba(82,82,91,.55)\"><div class=\"sp-row\"><span class=\"ring pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#52525B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 2 9 5-9 5-9-5 9-5Z\"/><path d=\"m3 12 9 5 9-5\"/><path d=\"m3 17 9 5 9-5\"/></svg></span><span class=\"pill pop\"><small>L2</small><b>Enrich</b></span></div><div class=\"gap14\"></div><div class=\"row\">Identification and deduplication across sources</div><div class=\"row\">Attribute-level reconciliation by source</div><div class=\"row\">Owner, contract and cost on every record</div><div class=\"push\"></div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Enriching</span><span class=\"done\">Enriched</span></span></div></div>\n<div class=\"col\" style=\"--c55:rgba(242,100,61,.55)\"><div class=\"sp-row\"><span class=\"ring pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#F2643D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\"/><path d=\"M7.5 8 11 16M16.5 8 13 16M8.5 6h7\"/></svg></span><span class=\"pill pop\"><small>L3</small><b>Map</b></span></div><div class=\"gap14\"></div><div class=\"row\">Relationships to people, services and tickets</div><div class=\"row\">Service and application dependency mapping</div><div class=\"row\">Interactive topology maps</div><div class=\"push\"></div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Mapping</span><span class=\"done\">Mapped</span></span></div></div>\n<div class=\"col\" style=\"--c55:rgba(217,72,31,.55)\"><div class=\"sp-row\"><span class=\"ring pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#D9481F\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16\"/><path d=\"M3 12A9 9 0 0 1 18.5 5.8L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M3 21v-5h5\"/></svg></span><span class=\"pill pop\"><small>L4</small><b>Refresh</b></span></div><div class=\"gap14\"></div><div class=\"row\">Scheduled discovery every 24 hours</div><div class=\"row\">Event-based updates in near real time</div><div class=\"row\">Record updates as people join, move or leave</div><div class=\"push\"></div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Syncing</span><span class=\"done\">Current</span></span></div></div>\n<div class=\"col\" style=\"--c55:rgba(30,107,58,.55)\"><div class=\"sp-row\"><span class=\"ring pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1E6B3A\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7l1-8Z\"/></svg></span><span class=\"pill pop\"><small>L5</small><b>Act</b></span></div><div class=\"gap14\"></div><div class=\"row\">Device and user context in every request</div><div class=\"row\">Blast radius and affected users on every incident</div><div class=\"row\">Repeat incidents grouped for problem management</div><div class=\"push\"></div><div class=\"status\"><span class=\"chip live\"><span class=\"busy\">Connecting</span><span class=\"done\">Live</span></span></div></div>\n      </div>\n      <div class=\"wfoot\"><div class=\"marquee\" role=\"img\" aria-label=\"Integration logos\"><div class=\"mtrack\"><div class=\"mset\"><img src=\"img/arch-m1.png\" width=\"21.6\" height=\"13.0\" alt=\"\"><img src=\"img/arch-m2.png\" width=\"16.3\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m3.png\" width=\"31.0\" height=\"9.0\" alt=\"\"><img src=\"img/arch-m4.png\" width=\"19.8\" height=\"14.1\" alt=\"\"><img src=\"img/arch-m5.png\" width=\"26.4\" height=\"10.6\" alt=\"\"><img src=\"img/arch-m6.png\" width=\"16.4\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m7.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m8.png\" width=\"41.9\" height=\"6.7\" alt=\"\"><img src=\"img/arch-m9.png\" width=\"19.4\" height=\"14.4\" alt=\"\"><img src=\"img/arch-m10.png\" width=\"17.3\" height=\"16.2\" alt=\"\"><img src=\"img/arch-m11.png\" width=\"44.3\" height=\"6.3\" alt=\"\"><img src=\"img/arch-m12.png\" width=\"19.6\" height=\"14.3\" alt=\"\"><img src=\"img/arch-m13.png\" width=\"24.5\" height=\"11.4\" alt=\"\"><img src=\"img/arch-m14.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m15.png\" width=\"34.0\" height=\"8.2\" alt=\"\"><img src=\"img/arch-m16.png\" width=\"18.2\" height=\"15.4\" alt=\"\"><img src=\"img/arch-m17.png\" width=\"16.5\" height=\"17.0\" alt=\"\"><img src=\"img/arch-m18.png\" width=\"12.5\" height=\"18.0\" alt=\"\"></div><div class=\"mset\" aria-hidden=\"true\"><img src=\"img/arch-m1.png\" width=\"21.6\" height=\"13.0\" alt=\"\"><img src=\"img/arch-m2.png\" width=\"16.3\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m3.png\" width=\"31.0\" height=\"9.0\" alt=\"\"><img src=\"img/arch-m4.png\" width=\"19.8\" height=\"14.1\" alt=\"\"><img src=\"img/arch-m5.png\" width=\"26.4\" height=\"10.6\" alt=\"\"><img src=\"img/arch-m6.png\" width=\"16.4\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m7.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m8.png\" width=\"41.9\" height=\"6.7\" alt=\"\"><img src=\"img/arch-m9.png\" width=\"19.4\" height=\"14.4\" alt=\"\"><img src=\"img/arch-m10.png\" width=\"17.3\" height=\"16.2\" alt=\"\"><img src=\"img/arch-m11.png\" width=\"44.3\" height=\"6.3\" alt=\"\"><img src=\"img/arch-m12.png\" width=\"19.6\" height=\"14.3\" alt=\"\"><img src=\"img/arch-m13.png\" width=\"24.5\" height=\"11.4\" alt=\"\"><img src=\"img/arch-m14.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m15.png\" width=\"34.0\" height=\"8.2\" alt=\"\"><img src=\"img/arch-m16.png\" width=\"18.2\" height=\"15.4\" alt=\"\"><img src=\"img/arch-m17.png\" width=\"16.5\" height=\"17.0\" alt=\"\"><img src=\"img/arch-m18.png\" width=\"12.5\" height=\"18.0\" alt=\"\"></div></div></div></div></div></div>";
+  var MOB_HTML = "<div class=\"mstage\">\n    <div class=\"wbar\"><img src=\"img/arch-m0.png\" alt=\"\"><span>CONFIGURATION ITEM PATH</span><span class=\"sp\"></span><span>L1 \u2192 L5</span></div>\n    <div class=\"msteps anim\" id=\"msteps\"><div class=\"rail\" aria-hidden=\"true\"><div class=\"base\"></div><div class=\"prog\"></div></div><div class=\"mstep\"><i class=\"node\"></i><div class=\"sp-row\"><span class=\"pill pop\"><small>L1</small><b>Discover</b></span><span class=\"tile pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg></span></div><div class=\"card rw\">Agent-based discovery for hardware and software</div><div class=\"card rw\">Agentless discovery for network devices like printers and routers</div><div class=\"card rw\">Sync from MDM, identity and cloud integrations</div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Discovering</span><span class=\"done\">Found</span></span></div></div><div class=\"mstep\"><i class=\"node\"></i><div class=\"sp-row\"><span class=\"pill pop\"><small>L2</small><b>Enrich</b></span><span class=\"tile pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 2 9 5-9 5-9-5 9-5Z\"/><path d=\"m3 12 9 5 9-5\"/><path d=\"m3 17 9 5 9-5\"/></svg></span></div><div class=\"card rw\">Identification and deduplication across sources</div><div class=\"card rw\">Attribute-level reconciliation by source</div><div class=\"card rw\">Owner, contract and cost on every record</div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Enriching</span><span class=\"done\">Enriched</span></span></div></div><div class=\"mstep\"><i class=\"node\"></i><div class=\"sp-row\"><span class=\"pill pop\"><small>L3</small><b>Map</b></span><span class=\"tile pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\"/><path d=\"M7.5 8 11 16M16.5 8 13 16M8.5 6h7\"/></svg></span></div><div class=\"card rw\">Relationships to people, services and tickets</div><div class=\"card rw\">Service and application dependency mapping</div><div class=\"card rw\">Interactive topology maps</div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Mapping</span><span class=\"done\">Mapped</span></span></div></div><div class=\"mstep\"><i class=\"node\"></i><div class=\"sp-row\"><span class=\"pill pop\"><small>L4</small><b>Refresh</b></span><span class=\"tile pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16\"/><path d=\"M3 12A9 9 0 0 1 18.5 5.8L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M3 21v-5h5\"/></svg></span></div><div class=\"card rw\">Scheduled discovery every 24 hours</div><div class=\"card rw\">Event-based updates in near real time</div><div class=\"card rw\">Record updates as people join, move or leave</div><div class=\"status\"><span class=\"chip\"><span class=\"busy\">Syncing</span><span class=\"done\">Current</span></span></div></div><div class=\"mstep\"><i class=\"node\"></i><div class=\"sp-row\"><span class=\"pill pop\"><small>L5</small><b>Act</b></span><span class=\"tile pop\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7l1-8Z\"/></svg></span></div><div class=\"card rw\">Device and user context in every request</div><div class=\"card rw\">Blast radius and affected users on every incident</div><div class=\"card rw\">Repeat incidents grouped for problem management</div><div class=\"status\"><span class=\"chip live\"><span class=\"busy\">Connecting</span><span class=\"done\">Live</span></span></div></div></div>\n    <div class=\"mfoot\"><div class=\"marquee\" role=\"img\" aria-label=\"Integration logos\"><div class=\"mtrack\"><div class=\"mset\"><img src=\"img/arch-m1.png\" width=\"21.6\" height=\"13.0\" alt=\"\"><img src=\"img/arch-m2.png\" width=\"16.3\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m3.png\" width=\"31.0\" height=\"9.0\" alt=\"\"><img src=\"img/arch-m4.png\" width=\"19.8\" height=\"14.1\" alt=\"\"><img src=\"img/arch-m5.png\" width=\"26.4\" height=\"10.6\" alt=\"\"><img src=\"img/arch-m6.png\" width=\"16.4\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m7.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m8.png\" width=\"41.9\" height=\"6.7\" alt=\"\"><img src=\"img/arch-m9.png\" width=\"19.4\" height=\"14.4\" alt=\"\"><img src=\"img/arch-m10.png\" width=\"17.3\" height=\"16.2\" alt=\"\"><img src=\"img/arch-m11.png\" width=\"44.3\" height=\"6.3\" alt=\"\"><img src=\"img/arch-m12.png\" width=\"19.6\" height=\"14.3\" alt=\"\"><img src=\"img/arch-m13.png\" width=\"24.5\" height=\"11.4\" alt=\"\"><img src=\"img/arch-m14.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m15.png\" width=\"34.0\" height=\"8.2\" alt=\"\"><img src=\"img/arch-m16.png\" width=\"18.2\" height=\"15.4\" alt=\"\"><img src=\"img/arch-m17.png\" width=\"16.5\" height=\"17.0\" alt=\"\"><img src=\"img/arch-m18.png\" width=\"12.5\" height=\"18.0\" alt=\"\"></div><div class=\"mset\" aria-hidden=\"true\"><img src=\"img/arch-m1.png\" width=\"21.6\" height=\"13.0\" alt=\"\"><img src=\"img/arch-m2.png\" width=\"16.3\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m3.png\" width=\"31.0\" height=\"9.0\" alt=\"\"><img src=\"img/arch-m4.png\" width=\"19.8\" height=\"14.1\" alt=\"\"><img src=\"img/arch-m5.png\" width=\"26.4\" height=\"10.6\" alt=\"\"><img src=\"img/arch-m6.png\" width=\"16.4\" height=\"17.1\" alt=\"\"><img src=\"img/arch-m7.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m8.png\" width=\"41.9\" height=\"6.7\" alt=\"\"><img src=\"img/arch-m9.png\" width=\"19.4\" height=\"14.4\" alt=\"\"><img src=\"img/arch-m10.png\" width=\"17.3\" height=\"16.2\" alt=\"\"><img src=\"img/arch-m11.png\" width=\"44.3\" height=\"6.3\" alt=\"\"><img src=\"img/arch-m12.png\" width=\"19.6\" height=\"14.3\" alt=\"\"><img src=\"img/arch-m13.png\" width=\"24.5\" height=\"11.4\" alt=\"\"><img src=\"img/arch-m14.png\" width=\"16.7\" height=\"16.7\" alt=\"\"><img src=\"img/arch-m15.png\" width=\"34.0\" height=\"8.2\" alt=\"\"><img src=\"img/arch-m16.png\" width=\"18.2\" height=\"15.4\" alt=\"\"><img src=\"img/arch-m17.png\" width=\"16.5\" height=\"17.0\" alt=\"\"><img src=\"img/arch-m18.png\" width=\"12.5\" height=\"18.0\" alt=\"\"></div></div></div>\n    </div></div>";
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sleepMs = function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); };
+
+  // desktop: five columns, progress line travels L1 -> L5, chips go working -> resolved
+  function DeskAnim(root) {
+    var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    var prog = root.querySelector('.prog'), win = root.querySelector('.win'), cols = $$('.col');
+    var STOPS = [0, 214, 428, 642, 856], END = 946, SPEED = 0.42, token = 0, io = null, started = false;
+    var wait = function (ms, my) { return new Promise(function (res, rej) { setTimeout(function () { my === token ? res() : rej('stop'); }, ms); }); };
+    var setLine = function (px) { prog.style.transform = 'scaleX(' + (px / 946) + ')'; };
+    var travel = function (from, to, my) {
+      return new Promise(function (res, rej) {
+        if (to <= from) { setLine(to); return res(); }
+        var dur = Math.max(260, (to - from) / SPEED), t0 = performance.now();
+        (function f(now) {
+          if (my !== token) return rej('stop');
+          var p = Math.min(1, (now - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          setLine(from + (to - from) * e);
+          if (p < 1) requestAnimationFrame(f); else res();
+        })(performance.now());
+      });
+    };
+    function reset() {
+      $$('.on').forEach(function (n) { n.classList.remove('on'); });
+      win.classList.remove('on');
+      $$('.chip').forEach(function (c) { c.classList.add('working'); c.classList.remove('resolved'); });
+      setLine(0);
+    }
+    function resolveLater(chip, ms, my) { setTimeout(function () { if (my !== token) return; chip.classList.remove('working'); chip.classList.add('resolved'); }, ms); }
+    async function play() {
+      var my = ++token; reset();
+      var W = function (ms) { return wait(ms, my); }, on = function (n) { n && n.classList.add('on'); };
+      try {
+        await W(250); on(win); await W(700);
+        var at = 0;
+        for (var i = 0; i < cols.length; i++) {
+          var c = cols[i];
+          await travel(at, STOPS[i], my); at = STOPS[i];
+          on(c.querySelector('.ring')); await W(90); on(c.querySelector('.pill')); await W(200);
+          var rows = c.querySelectorAll('.rw');
+          for (var k = 0; k < rows.length; k++) { on(rows[k]); await W(110); }
+          var chip = c.querySelector('.chip'); on(chip); resolveLater(chip, i === cols.length - 1 ? 1100 : 900, my); await W(380);
+        }
+        await travel(at, END, my);
+      } catch (e) {}
+    }
+    root.querySelectorAll('.col .row').forEach(function (r) { r.classList.add('rw'); });
+    root.querySelectorAll('.ring, .pill').forEach(function (r) { r.classList.add('pop'); });
+    if (reduce) {
+      $$('.pop,.rw,.chip').forEach(function (n) { n.classList.add('on'); });
+      win.classList.add('on'); $$('.chip').forEach(function (c) { c.classList.remove('working'); }); setLine(946);
+      return { destroy: function () {} };
+    }
+    reset();
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; setTimeout(play, 150); } }); }, { threshold: .3 });
+    io.observe(root.querySelector('.stage'));
+    return { destroy: function () { token++; io.disconnect(); } };
+  }
+
+  // mobile: vertical timeline, each step plays as it scrolls into view
+  function MobAnim(root) {
+    var wrap = root.querySelector('.msteps'), rail = wrap.querySelector('.rail'), prog = rail.querySelector('.prog');
+    var steps = Array.prototype.slice.call(wrap.querySelectorAll('.mstep')), reached = -1, queue = Promise.resolve(), dead = false;
+    function layout() {
+      var top = steps[0].offsetTop + 17.5, bot = steps[steps.length - 1].offsetTop + 17.5;
+      rail.style.top = top + 'px'; rail.style.height = (bot - top) + 'px';
+    }
+    function railTo(i) { var top = steps[0].offsetTop, h = steps[steps.length - 1].offsetTop - top; prog.style.transform = 'scaleY(' + (h ? (steps[i].offsetTop - top) / h : 1) + ')'; }
+    async function play(i) {
+      if (dead) return;
+      var s = steps[i]; railTo(i); await sleepMs(i ? 520 : 150); s.classList.add('on'); await sleepMs(120);
+      s.querySelector('.pill').classList.add('on'); await sleepMs(90); s.querySelector('.tile').classList.add('on'); await sleepMs(200);
+      var rws = s.querySelectorAll('.rw');
+      for (var k = 0; k < rws.length; k++) { rws[k].classList.add('on'); await sleepMs(110); }
+      var c = s.querySelector('.chip'); c.classList.add('on');
+      setTimeout(function () { c.classList.remove('working'); c.classList.add('resolved'); }, reduce ? 0 : (i === steps.length - 1 ? 1100 : 900));
+      await sleepMs(250);
+    }
+    layout(); window.addEventListener('resize', layout); if (document.fonts) document.fonts.ready.then(layout);
+    steps.forEach(function (s) { s.querySelector('.chip').classList.add('working'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = steps.indexOf(e.target);
+        while (reached < i) { reached++; (function (k) { queue = queue.then(function () { return play(k); }); })(reached); }
+      });
+    }, { rootMargin: '0px 0px -30% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+    return { destroy: function () { dead = true; io.disconnect(); window.removeEventListener('resize', layout); } };
+  }
+
+  function init() {
+    var mount = document.getElementById('cmdb-architecture');
+    if (!mount || mount.getAttribute('data-ready')) return;
+    mount.setAttribute('data-ready', '1');
+    var imgBase = mount.getAttribute('data-base') || base;
+    var mq = window.matchMedia(MOBILE_MQ), anim = null, onResize = null;
+    var withBase = function (h) { return h.replace(/src="img\//g, 'src="' + imgBase + 'img/'); };
+    function render() {
+      if (anim) anim.destroy();
+      if (onResize) { window.removeEventListener('resize', onResize); onResize = null; }
+      mount.innerHTML = ''; mount.style.height = '';
+      var root = document.createElement('div');
+      if (mq.matches) {
+        root.className = 'aw-cmdb-arch is-m';
+        root.innerHTML = withBase(MOB_HTML);
+        mount.appendChild(root);
+        root.querySelectorAll('.pill, .tile').forEach(function (n) { n.classList.add('pop'); });
+        root.querySelectorAll('.card').forEach(function (n) { n.classList.add('rw'); });
+        root.querySelector('.msteps').classList.add('anim');
+        if (reduce) {
+          root.querySelectorAll('.mstep,.pop,.rw,.chip').forEach(function (n) { n.classList.add('on'); });
+          root.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('working'); });
+          root.querySelector('.rail .prog').style.transform = 'scaleY(1)';
+          var steps = root.querySelectorAll('.mstep'), rail = root.querySelector('.rail');
+          rail.style.top = (steps[0].offsetTop + 17.5) + 'px'; rail.style.height = (steps[steps.length - 1].offsetTop - steps[0].offsetTop) + 'px';
+          anim = { destroy: function () {} };
+        } else anim = MobAnim(root);
+      } else {
+        root.className = 'aw-cmdb-arch is-d';
+        root.innerHTML = withBase(DESK_HTML);
+        mount.appendChild(root);
+        var fit = function () { var s = Math.min(1, mount.clientWidth / 1200); root.style.transform = 'scale(' + s + ')'; mount.style.height = (root.offsetHeight * s) + 'px'; };
+        onResize = fit; fit(); window.addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+        anim = DeskAnim(root);
+      }
+    }
+    render();
+    if (mq.addEventListener) mq.addEventListener('change', render); else mq.addListener(render);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
