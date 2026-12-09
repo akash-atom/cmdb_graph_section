@@ -6,8 +6,8 @@ Webflow HTML Embed (replaces the old two-column visual and checklist; keep the s
 
 ```html
 <div id="cmdb-graph"></div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aw-webflow/cmdb_graph_section@1.1.0/style.css">
-<script src="https://cdn.jsdelivr.net/npm/@aw-webflow/cmdb_graph_section@1.1.0/script.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aw-webflow/cmdb_graph_section@1.1.1/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@aw-webflow/cmdb_graph_section@1.1.1/script.min.js"></script>
 ```
 
 Layout switches at 767px: above it the single animated graph, at or below it the stacked mobile cards (also reflows live on resize). Fonts inherit from the Webflow page.

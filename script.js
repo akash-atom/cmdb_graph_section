@@ -233,7 +233,7 @@ function GraphAnim(root, stages, copyAt, obs){
         root.className = 'aw-cmdb-arch is-d';
         root.innerHTML = withBase(DESK_HTML);
         mount.appendChild(root);
-        var fit = function () { var s = Math.min(1, mount.clientWidth / 1200); root.style.transform = 'scale(' + s + ')'; mount.style.height = (root.offsetHeight * s) + 'px'; };
+        var fit = function () { var s = mount.clientWidth / 1200; root.style.transform = 'scale(' + s + ')'; mount.style.height = (root.offsetHeight * s) + 'px'; };
         onResize = fit; fit(); window.addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
         anim = DeskAnim(root);
       }

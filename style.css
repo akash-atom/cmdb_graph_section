@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion: reduce) { .aw-cmdb-arch .mtrack, .aw-cmdb-arch .chip .busy::before { animation: none !important; } .aw-cmdb-arch * { transition: none !important; } }
 
 /* desktop */
-.aw-cmdb-arch.is-d { width: 1200px; margin: 0 auto; }
+.aw-cmdb-arch.is-d { width: 1200px; }
 .aw-cmdb-arch.is-d .stage { width: 1200px; border-radius: 5px; padding: 64px 48px; background: #c9554a url(img/arch-bg-desktop.jpg) center/cover; }
 .aw-cmdb-arch.is-d .win { background: #fff; border: 1.2px solid #C9CED8; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.12); overflow: hidden; opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .aw-cmdb-arch.is-d .win.on { opacity: 1; transform: none; }
